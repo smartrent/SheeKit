@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.homepage = 'https://github.com/edudnyk/SheeKit'
   s.authors = { 'Eugene Dudnyk' => 'edudnyk@gmail.com' }
   s.source = { :git => 'https://github.com/edudnyk/SheeKit.git', :tag => s.version }
-  s.ios.deployment_target = '13.0'
+  s.ios.deployment_target = '15.0'
   s.source_files = 'Sources/SheeKit/**/*.{h,swift}'
   s.preserve_paths = 'Sources/SheeKit/SheeKit.docc'
   s.swift_version = '5.5'

@@ -29,26 +29,11 @@
 
 import SwiftUI
 
-@available(iOS 14, *)
-struct _SheeKitDemoApp: App {
+@main
+struct SheeKitDemoApp: App {
     var body: some Scene {
         WindowGroup {
-            if #available(iOS 15, *) {
-                RootView()
-            } else {
-                RootViewCompat()
-            }
-        }
-    }
-}
-
-@main
-struct SheeKitDemoApp {
-    static func main() {
-        if #available(iOS 14, *) {
-            _SheeKitDemoApp.main()
-        } else {
-            __App.run(RootViewCompat())
+            RootView()
         }
     }
 }
