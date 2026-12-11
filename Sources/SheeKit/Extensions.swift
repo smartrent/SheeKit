@@ -104,19 +104,6 @@ extension View {
                                            onDismiss: onDismiss,
                                            content: content))
     }
-    
-    @available(iOS, deprecated: 15, obsoleted: 15) @_disfavoredOverload
-    public func shee<Item, Content>(item: Binding<Item?>,
-                                    presentationStyle: ModalPresentationStyleCompat = .automatic,
-                                    presentedViewControllerParameters: UIViewControllerProxy? = nil,
-                                    onDismiss: (() -> Void)? = nil,
-                                    @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item : Identifiable, Content : View {
-        return self.modifier(SheetModifier(item: item,
-                                           presentationStyle: presentationStyle,
-                                           presentedViewControllerParameters: presentedViewControllerParameters,
-                                           onDismiss: onDismiss,
-                                           content: content))
-    }
 
 
     /// Presents a sheet when a binding to a Boolean value that you
@@ -173,21 +160,6 @@ extension View {
     @available(iOS 15, *)
     public func shee<Content>(isPresented: Binding<Bool>,
                               presentationStyle: ModalPresentationStyle = .automatic,
-                              presentedViewControllerParameters: UIViewControllerProxy? = nil,
-                              onDismiss: (() -> Void)? = nil,
-                              @ViewBuilder content: @escaping () -> Content) -> some View where Content : View {
-        let itemBinding = Binding<TrueIdentifiable?>(get: { isPresented.wrappedValue ? TrueIdentifiable() : nil }, set: { isPresented.wrappedValue = $0 != nil ? true : false })
-        return self.modifier(SheetModifier(item: itemBinding,
-                                           presentationStyle: presentationStyle,
-                                           presentedViewControllerParameters: presentedViewControllerParameters,
-                                           onDismiss: onDismiss) { _ in
-            content()
-        })
-    }
-    
-    @available(iOS, deprecated: 15, obsoleted: 15) @_disfavoredOverload
-    public func shee<Content>(isPresented: Binding<Bool>,
-                              presentationStyle: ModalPresentationStyleCompat = .automatic,
                               presentedViewControllerParameters: UIViewControllerProxy? = nil,
                               onDismiss: (() -> Void)? = nil,
                               @ViewBuilder content: @escaping () -> Content) -> some View where Content : View {
@@ -294,17 +266,6 @@ public struct DismissAction {
         }
     }
 
-    @available(iOS, deprecated: 15, obsoleted: 15) @_disfavoredOverload
-    internal init(_ custom: Self?, system: (() -> Void)?) {
-        closure = {
-            if let custom = custom {
-                custom()
-            } else {
-                system?()
-            }
-        }
-    }
-
     /// Dismisses the view if it is currently presented.
     ///
     /// Use this method to attempt to dismiss a presentation. This function
@@ -332,15 +293,7 @@ extension EnvironmentValues {
     /// Dismisses the current presentation.
     public internal(set) var shee_dismiss: DismissAction {
         get {
-            if #available(iOS 15, *) {
-                return DismissAction(self[SheeDismissActionEnvironmentKey.self], system: self[keyPath: \.dismiss])
-            } else {
-                let presentationMode = self[keyPath: \.presentationMode]
-                let system = {
-                    presentationMode.wrappedValue.dismiss()
-                }
-                return DismissAction(self[SheeDismissActionEnvironmentKey.self], system: system)
-            }
+            DismissAction(self[SheeDismissActionEnvironmentKey.self], system: self[keyPath: \.dismiss])
         }
         set { self[SheeDismissActionEnvironmentKey.self] = newValue }
     }
@@ -349,11 +302,7 @@ extension EnvironmentValues {
     /// environment is currently being presented.
     public internal(set) var shee_isPresented: Bool {
         get {
-            if #available(iOS 15, *) {
-                return self[SheeIsPresentedEnvironmentKey.self] || self[keyPath: \.isPresented]
-            } else {
-                return self[SheeIsPresentedEnvironmentKey.self] || self[keyPath: \.presentationMode].wrappedValue.isPresented
-            }
+            self[SheeIsPresentedEnvironmentKey.self] || self[keyPath: \.isPresented]
         }
         set { self[SheeIsPresentedEnvironmentKey.self] = newValue }
     }

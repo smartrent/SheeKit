@@ -123,51 +123,8 @@ struct RootView: View {
     }
 }
 
-struct RootViewCompat: View {
-    @State private var item: ModalPresentationStyleCompat?
-    @State private var isInitalPropertiesViewPresented = false
-    @State private var presentedViewControllerParameters = UIViewControllerProxy()
-    
-    var body: some View {
-        NavigationView {
-            destination
-                .navigationBarTitle(Text("SheeKit Demo"))
-                .navigationViewStyle(.automatic)
-        }
-        .environment(\.horizontalSizeClass, .compact)
-    }
-    
-    @ViewBuilder
-    private var destination: some View {
-        VStack {
-            HStack {
-                Spacer()
-                Button("Show") {
-                    isInitalPropertiesViewPresented = true
-                }
-                .applyLargeButtonStyle(isSelected: item != nil)
-                .shee(item: $item, presentationStyle: item ?? .automatic, presentedViewControllerParameters: presentedViewControllerParameters) { item in
-                    SheetContentViewCompat(item: .init(get: { item }, set: { self.item = $0 }), presentedViewControllerParameters: $presentedViewControllerParameters)
-                }
-                .shee(isPresented: $isInitalPropertiesViewPresented, presentationStyle: .popover()) {
-                    InitialPresentationPropertiesViewCompat(nextItem: .constant(.automatic),
-                                                            presentedViewControllerParameters: $presentedViewControllerParameters) { nextItem in
-                        item = nextItem
-                    }
-                }
-                Spacer()
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
-}
-
 struct RootView_Previews: PreviewProvider {
     static var previews: some View {
-        if #available(iOS 15, *) {
-            RootView()
-        } else {
-            RootViewCompat()
-        }
+        RootView()
     }
 }

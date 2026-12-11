@@ -103,14 +103,3 @@ public struct SheetProperties {
         self.shouldAdjustToSourceView = shouldAdjustToSourceView
     }
 }
-
-/// Stub of ``SheetProperties`` which has no public initializers and which is used when compiled for iOS 13 or iOS 14.
-///
-/// This stub struct is available for compatibility reasons and requires the consumers to pass `nil` instead of its instance or omit the `properties:` argument
-/// for the ``ModalPresentationStyleCompat/formSheet(properties:)``, ``ModalPresentationStyleCompat/pageSheet(properties:)``
-/// and ``ModalPresentationStyleCompat/popover(permittedArrowDirections:sourceRectTransform:adaptiveSheetProperties:)``
-@available(iOS 13, *)
-@available(iOS, deprecated: 15, obsoleted: 15, renamed: "SheetProperties")
-public struct SheetPropertiesCompat {
-    private init() {}
-}

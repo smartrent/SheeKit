@@ -58,27 +58,6 @@ public enum ModalPresentationStyle {
     case custom(transitioningDelegate: UIViewControllerTransitioningDelegate?)
 }
 
-/// Defines the modal presentation style of the `View` when compiled for iOS 13 or iOS 14.
-@available(iOS 13, *)
-@available(iOS, deprecated: 15, obsoleted: 15, renamed: "ModalPresentationStyle")
-public enum ModalPresentationStyleCompat {
-    /// The default presentation style chosen by the system.
-    case automatic
-    /// A presentation style that partially covers the underlying content.
-    case pageSheet(properties: SheetPropertiesCompat? = nil)
-    /// A presentation style that displays the content centered in the screen.
-    case formSheet(properties: SheetPropertiesCompat? = nil)
-    /// A view presentation style in which the presented view covers the screen.
-    case overFullScreen
-    /// A presentation style where the content is displayed in a popover view.
-    /// - Parameters:
-    ///   - permittedArrowDirections: The arrow directions that you allow for the popover.
-    ///   - sourceRectTransform: allows to change the `sourceRect` of the `UIPopoverPresentationController`
-    case popover(permittedArrowDirections: UIPopoverArrowDirection = .any, sourceRectTransform: ((CGRect) -> CGRect)? = nil, adaptiveSheetProperties: SheetPropertiesCompat? = nil)
-    /// A custom view presentation style that is managed by a custom presentation controller and one or more custom animator objects.
-    case custom(transitioningDelegate: UIViewControllerTransitioningDelegate?)
-}
-
 protocol ModalPresentationConfigurator {
     func setup(_ viewController: UIViewController, presenter: UIViewController, isInitial: Bool)
 }
@@ -239,29 +218,6 @@ extension ModalPresentationStyle: SheetPropertiesPresentationConfigurator {
                               sourceRectTransform: sourceRectTransform,
                               permittedArrowDirections: permittedArrowDirections,
                               adaptiveSheetProperties: adaptiveSheetProperties,
-                              isInitial: isInitial)
-        case .custom(let transitioningDelegate):
-            Self.setupCustom(viewController, transitioningDelegate: transitioningDelegate, isInitial: isInitial)
-        }
-    }
-}
-
-extension ModalPresentationStyleCompat: ModalPresentationConfigurator {
-    internal func setup(_ viewController: UIViewController, presenter: UIViewController, isInitial: Bool) {
-        switch self {
-        case .automatic:
-            Self.setupModalPresentationStyle(viewController, style: .automatic, isInitial: isInitial)
-        case .pageSheet:
-            Self.setupPageSheet(viewController, presenter: presenter, isInitial: isInitial)
-        case .formSheet:
-            Self.setupFormSheet(viewController, presenter: presenter, isInitial: isInitial)
-        case .overFullScreen:
-            Self.setupModalPresentationStyle(viewController, style: .overFullScreen, isInitial: isInitial)
-        case .popover(let permittedArrowDirections, let sourceRectTransform, _):
-            Self.setupPopover(viewController,
-                              presenter: presenter,
-                              sourceRectTransform: sourceRectTransform,
-                              permittedArrowDirections: permittedArrowDirections,
                               isInitial: isInitial)
         case .custom(let transitioningDelegate):
             Self.setupCustom(viewController, transitioningDelegate: transitioningDelegate, isInitial: isInitial)
